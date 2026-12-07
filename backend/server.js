@@ -127,12 +127,13 @@ try {
   if (process.argv.includes('--dev')) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
+      root: fileURLToPath(new URL('../frontend/', import.meta.url)),
       appType: 'mpa',
       server: { middlewareMode: true, hmr: { server } },
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(fileURLToPath(new URL('./dist/', import.meta.url))));
+    app.use(express.static(fileURLToPath(new URL('../frontend/dist/', import.meta.url))));
   }
   app.use((_req, res) => res.status(404).send('Page not found.'));
   app.use((error, _req, res, next) => {
