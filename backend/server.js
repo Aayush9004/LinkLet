@@ -7,7 +7,7 @@ import { configureAccounts } from './accounts.js';
 
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? '127.0.0.1';
-const publicOrigin = new URL(process.env.PUBLIC_ORIGIN ?? `http://localhost:${port}`);
+const publicOrigin = new URL(process.env.PUBLIC_ORIGIN ?? process.env.RENDER_EXTERNAL_URL ?? `http://localhost:${port}`);
 if (!['http:', 'https:'].includes(publicOrigin.protocol)) {
   throw new Error('PUBLIC_ORIGIN must use HTTP or HTTPS.');
 }
